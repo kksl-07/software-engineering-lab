@@ -14,16 +14,15 @@ def test_add_claim_does_not_modify_input():
     assert add_claim(400) == [400]
     assert add_claim(500) == [500]
 
+
 def test_add_claim_without_existing_claims():
     assert add_claim(400) == [400]
     assert add_claim(500) == [500]
 
+
 def test_update_claim():
 
-    original_claims = [
-        {"claim_id": 1, "amount": 100},
-        {"claim_id": 2, "amount": 200}
-    ]
+    original_claims = [{"claim_id": 1, "amount": 100}, {"claim_id": 2, "amount": 200}]
 
     result = update_claims(original_claims)
     assert original_claims == result

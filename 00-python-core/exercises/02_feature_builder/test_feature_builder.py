@@ -1,4 +1,3 @@
-import pytest
 from feature_builder import FeatureBuilder
 
 
@@ -7,16 +6,21 @@ def test_build_calculates_risk_score():
     builder_a = FeatureBuilder()
     builder_b = FeatureBuilder()
 
-    a = builder_a.build({
-        "driver_age": 30,
-        "claims": 2,
-    })
+    a = builder_a.build(
+        {
+            "driver_age": 30,
+            "claims": 2,
+        }
+    )
 
-    b = builder_b.build({
-        "driver_age": 50,
-    })
+    b = builder_b.build(
+        {
+            "driver_age": 50,
+        }
+    )
 
     print(a is b)
+
 
 def test_build_isolates_state_between_instances():
 
@@ -34,14 +38,18 @@ def test_build_isolates_state_between_instances():
 def test_build_isolates_state_between_calls():
     builder = FeatureBuilder(defaults={})
 
-    first = builder.build({
-        "driver_age": 30,
-        "claims": 2,
-    })
+    first = builder.build(
+        {
+            "driver_age": 30,
+            "claims": 2,
+        }
+    )
 
-    second = builder.build({
-        "driver_age": 50,
-    })
+    second = builder.build(
+        {
+            "driver_age": 50,
+        }
+    )
 
     assert first["driver_age"] == 30
     assert first["risk_score"] == 0.8

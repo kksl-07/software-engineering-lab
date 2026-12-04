@@ -88,11 +88,6 @@ def calculate_total(number_of_claims: int) -> int:
     return sum(range(number_of_claims))
 
 
-@measure_execution_time
-def extract_claims():
-    raise ConnectionError("Unable to connect to source")
-
-
 @retry(max_attempts=3, delay=1)
 def extract_claims():
     print("Extracting claims")
